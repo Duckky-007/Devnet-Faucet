@@ -1,17 +1,36 @@
-# React + Vite
+# Solana Devnet Faucet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app I built while learning Solana. You connect your wallet, ask for some free devnet SOL, check your balance and see which tokens you're holding.
 
-Currently, two official plugins are available:
+Everything runs on **devnet**, so none of this is real money.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Connects to your Solana wallet
+- Requests a devnet airdrop
+- Shows your SOL balance
+- Lists your SPL tokens (mint address and amount)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+React, Vite, `@solana/web3.js` and the Solana wallet adapter.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Devnet-Faucet
+## Running it
+
+```bash
+git clone 'https://github.com/Duckky-007/Devnet-Faucet'
+npm install
+npm run dev
+```
+
+Set your wallet to devnet before you try it.
+
+If you want to use your own RPC, add a `.env` file:
+
+```
+VITE_RPC_URL='https://api.devnet.solana.com'
+```
+
+## Something that confused me
+
+My token list showed `So111...112` with an amount of 0. It turns out that's Wrapped SOL. The token account stays around even when it's empty, until you close it. Your normal SOL balance is a separate thing.
