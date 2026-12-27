@@ -3,6 +3,8 @@
 A small React app I built while learning Solana. You connect your wallet, ask for some free devnet SOL, check your balance and see which tokens you're holding.
 
 Everything runs on **devnet**, so none of this is real money.
+<img width="1836" height="974" alt="2026-12-27-061935_hyprshot" src="https://github.com/user-attachments/assets/437c8a62-d3ad-471c-82c2-0b23abdedb4d" />
+
 
 ## What it does
 
